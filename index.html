@@ -1,0 +1,305 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Regina | Mis XV Años</title>
+<meta name="description" content="Acompáñame a celebrar mis XV años. 29 de mayo de 2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --plumbago: #303d70;
+  --deep: #111a35;
+  --silver: #d9dce8;
+  --white: #f8f7fb;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--white);
+  background: var(--deep);
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 300;
+}
+.hero {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  text-align: center;
+  padding: 60px 22px;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(100,119,177,.42), transparent 55%),
+    linear-gradient(145deg, #17213e, #354477 48%, #121a32);
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 16px;
+  border: 1px solid rgba(225,229,244,.45);
+  pointer-events: none;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 25px;
+  border: 1px solid rgba(225,229,244,.14);
+  pointer-events: none;
+}
+.glow {
+  position: absolute;
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  background: rgba(211,220,255,.12);
+  filter: blur(75px);
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 650px;
+  animation: appear 1.8s ease both;
+}
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: #e0e3ef;
+}
+.hero h1 {
+  margin: 12px 0 0;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(76px, 16vw, 150px);
+  line-height: .95;
+  font-weight: 300;
+  letter-spacing: 3px;
+  background: linear-gradient(120deg,#fff 5%,#aeb8d3 25%,#fff 43%,#8998bd 58%,#fff 76%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 8px 35px rgba(0,0,0,.12);
+}
+.xv {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(25px, 5vw, 38px);
+  letter-spacing: 12px;
+  margin-top: 12px;
+  color: #e4e6ef;
+}
+.ornament {
+  width: 110px;
+  height: 1px;
+  margin: 30px auto;
+  background: linear-gradient(90deg,transparent,#e7e9f2,transparent);
+}
+.invitation {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 23px;
+  line-height: 1.5;
+  color: #e7e8f0;
+}
+.date {
+  font-size: 12px;
+  letter-spacing: 4px;
+  margin-top: 28px;
+  color: #f0f0f5;
+}
+.scroll {
+  display: inline-block;
+  margin-top: 42px;
+  color: #e2e5f0;
+  text-decoration: none;
+  font-size: 9px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+section {
+  padding: 95px 22px;
+  text-align: center;
+}
+.intro {
+  background: linear-gradient(180deg,#111a35,#202c50);
+}
+.section-label {
+  color: #b9c2dc;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  font-size: 10px;
+}
+h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(42px,8vw,66px);
+  font-weight: 300;
+  margin: 18px 0;
+}
+.message {
+  max-width: 540px;
+  margin: 0 auto;
+  line-height: 2;
+  font-size: 14px;
+  color: #d6dbea;
+}
+.details {
+  background: #e8eaf1;
+  color: #202b4c;
+}
+.details .section-label { color: #68769d; }
+.details h2 { color: #303d70; }
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  max-width: 850px;
+  margin: 55px auto 0;
+  gap: 18px;
+}
+.detail {
+  padding: 28px 12px;
+  border-top: 1px solid #9ba5c0;
+  border-bottom: 1px solid #9ba5c0;
+}
+.detail span {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #7180a3;
+}
+.detail strong {
+  display: block;
+  font-family: 'Cormorant Garamond',serif;
+  font-size: 27px;
+  font-weight: 400;
+  margin-top: 12px;
+}
+.countdown {
+  background: linear-gradient(140deg,#29365f,#111a35);
+}
+.timer {
+  display: flex;
+  justify-content: center;
+  gap: clamp(15px,5vw,48px);
+  margin-top: 40px;
+}
+.timer div { min-width: 55px; }
+.timer strong {
+  display: block;
+  font-family: 'Cormorant Garamond',serif;
+  font-size: clamp(38px,8vw,60px);
+  font-weight: 300;
+}
+.timer span {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #c3cbe0;
+}
+.footer {
+  padding: 55px 20px;
+  background: #0d1429;
+  text-align: center;
+  color: #aeb8d3;
+  font-family: 'Cormorant Garamond',serif;
+  font-size: 23px;
+}
+@keyframes appear {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media(max-width:600px) {
+  .detail-grid { grid-template-columns: 1fr; max-width: 280px; }
+  section { padding: 75px 22px; }
+  .hero::before { inset: 12px; }
+}
+</style>
+</head>
+
+<body>
+<header class="hero">
+  <div class="glow"></div>
+  <div class="hero-content">
+    <div class="eyebrow">Una noche para recordar</div>
+    <h1>Regina</h1>
+    <div class="xv">MIS XV AÑOS</div>
+    <div class="ornament"></div>
+    <div class="invitation">
+      Hay momentos que merecen<br>
+      convertirse en recuerdos eternos.
+    </div>
+    <div class="date">29 · MAYO · 2027</div>
+    <a class="scroll" href="#invitacion">Descubre la invitación ↓</a>
+  </div>
+</header>
+
+<section class="intro" id="invitacion">
+  <div class="section-label">Con mucha ilusión</div>
+  <h2>Quiero compartirlo contigo</h2>
+  <p class="message">
+    Una nueva etapa está por comenzar y quiero celebrar
+    este momento tan especial rodeada de las personas
+    que forman parte de mi historia.
+    <br><br>
+    Será una alegría contar con tu presencia en una noche
+    llena de magia, cariño y momentos inolvidables.
+  </p>
+</section>
+
+<section class="details">
+  <div class="section-label">Reserva la fecha</div>
+  <h2>Nos vemos pronto</h2>
+  <div class="detail-grid">
+    <div class="detail">
+      <span>Fecha</span>
+      <strong>29 de mayo</strong>
+    </div>
+    <div class="detail">
+      <span>Hora</span>
+      <strong>3:00 p. m.</strong>
+    </div>
+    <div class="detail">
+      <span>Lugar</span>
+      <strong>Jaltepec</strong>
+    </div>
+  </div>
+</section>
+
+<section class="countdown">
+  <div class="section-label">La cuenta regresiva comienza</div>
+  <h2>Falta muy poco</h2>
+  <div class="timer">
+    <div><strong id="days">000</strong><span>DÍAS</span></div>
+    <div><strong id="hours">00</strong><span>HORAS</span></div>
+    <div><strong id="minutes">00</strong><span>MINUTOS</span></div>
+    <div><strong id="seconds">00</strong><span>SEGUNDOS</span></div>
+  </div>
+</section>
+
+<footer class="footer">
+  Regina · XV Años · 2027
+</footer>
+
+<script>
+const eventDate = new Date(2027, 4, 29, 15, 0, 0);
+function updateCountdown() {
+  const now = new Date();
+  const diff = Math.max(0, eventDate - now);
+  document.getElementById("days").textContent =
+    String(Math.floor(diff / 86400000)).padStart(3,"0");
+  document.getElementById("hours").textContent =
+    String(Math.floor(diff / 3600000) % 24).padStart(2,"0");
+  document.getElementById("minutes").textContent =
+    String(Math.floor(diff / 60000) % 60).padStart(2,"0");
+  document.getElementById("seconds").textContent =
+    String(Math.floor(diff / 1000) % 60).padStart(2,"0");
+}
+updateCountdown();
+setInterval(updateCountdown,1000);
+</script>
+</body>
+</html>
